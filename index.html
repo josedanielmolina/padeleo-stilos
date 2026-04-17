@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padeleo - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">
+                <div class="logo-icon">P</div>
+                <span class="logo-text">padeleo</span>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link active" data-view="dashboard">Inicio</a>
+                <a href="#" class="nav-link" data-view="reservar">Reservar Pista</a>
+                <a href="#" class="nav-link" data-view="buscar">Buscar Partidos</a>
+                <a href="#" class="nav-link" data-view="ranking">Ranking Liga</a>
+                <a href="#" class="nav-link" data-view="perfil">Mi Perfil</a>
+            </nav>
+        </div>
+        <div class="header-right">
+            <div class="search-box">
+                <input type="text" placeholder="Buscar...">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+            </div>
+            <button class="notification-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="notification-badge"></span>
+            </button>
+            <div class="user-avatar">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=carlos" alt="Usuario">
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="menu-overlay" id="menu-overlay"></div>
+
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <span class="sidebar-label">Mi Actividad</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-link active" data-view="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="#" class="sidebar-link" data-view="reservar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                        <path d="M16 2v4"></path>
+                        <path d="M8 2v4"></path>
+                        <path d="M3 10h18"></path>
+                    </svg>
+                    Reservar Pista
+                </a>
+                <a href="#" class="sidebar-link" data-view="buscar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    Buscar Partidos
+                </a>
+                <a href="#" class="sidebar-link" data-view="crear">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 8v8"></path>
+                        <path d="M8 12h8"></path>
+                    </svg>
+                    Crear Partido
+                </a>
+                <a href="#" class="sidebar-link" data-view="ranking">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 20V10"></path>
+                        <path d="M18 20V4"></path>
+                        <path d="M6 20v-4"></path>
+                    </svg>
+                    Ranking Liga
+                </a>
+                <a href="#" class="sidebar-link" data-view="perfil">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Mi Perfil
+                </a>
+            </nav>
+        </aside>
+
+        <!-- ===== VISTA: DASHBOARD ===== -->
+        <main class="main view-content" id="view-dashboard">
+            <!-- Column 1 -->
+            <div class="column column-1">
+                <div class="card card-elo">
+                    <div class="card-header">
+                        <h3>Mi Ranking ELO</h3>
+                        <span class="badge badge-green">Activo</span>
+                    </div>
+                    <div class="elo-content">
+                        <span class="elo-number">1543</span>
+                        <span class="elo-label">Puntos ELO</span>
+                    </div>
+                    <div class="elo-chart"></div>
+                </div>
+
+                <div class="card card-partido">
+                    <h3>Próximo Partido</h3>
+                </div>
+
+                <div class="card card-noticias">
+                    <h3>Últimas Noticias</h3>
+                </div>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="column column-2">
+                <div class="card card-buscar">
+                    <div class="card-header">
+                        <h3>Buscar Partidos Abiertos</h3>
+                    </div>
+                    <div class="filtros">
+                        <div class="filtro-tabs">
+                            <button class="filtro-tab active">Todos</button>
+                            <button class="filtro-tab">Torneo</button>
+                            <button class="filtro-tab">Mi Grupo</button>
+                        </div>
+                        <div class="filtro-toggles">
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Disponibles</span>
+                            </label>
+                            <label class="toggle">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Mi Zona</span>
+                            </label>
+                        </div>
+                        <div class="filtro-nivel">
+                            <span>Nivel de Juego</span>
+                            <div class="nivel-range">
+                                <span class="nivel-badge">1.2 - 3.5</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="partidos-list"></div>
+                </div>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="column column-3">
+                <div class="card card-reserva">
+                    <div class="card-header">
+                        <h3>Reserva Rápida</h3>
+                    </div>
+                    <div class="search-pista">
+                        <input type="text" placeholder="Buscar club o pista">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </div>
+                    <div class="pistas-grid"></div>
+                </div>
+
+                <div class="card card-calendario">
+                    <h3>Disponibilidad Hoy</h3>
+                    <div class="calendario"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ===== VISTA: RESERVAR PISTA ===== -->
+        <main class="main view-content hidden" id="view-reservar">
+            <div class="view-full">
+                <div class="view-header">
+                    <h1>Reservar Pista</h1>
+                    <p>Encuentra y reserva la pista perfecta para tu partido</p>
+                </div>
+
+                <div class="reservar-filtros card">
+                    <div class="filtros-row">
+                        <div class="filtro-group">
+                            <label>Fecha</label>
+                            <input type="date" id="reservar-fecha" class="input-field">
+                        </div>
+                        <div class="filtro-group">
+                            <label>Hora</label>
+                            <select id="reservar-hora" class="input-field">
+                                <option value="">Cualquier hora</option>
+                                <option value="08:00">08:00 - 10:00</option>
+                                <option value="10:00">10:00 - 12:00</option>
+                                <option value="12:00">12:00 - 14:00</option>
+                                <option value="16:00">16:00 - 18:00</option>
+                                <option value="18:00">18:00 - 20:00</option>
+                                <option value="20:00">20:00 - 22:00</option>
+                            </select>
+                        </div>
+                        <div class="filtro-group">
+                            <label>Tipo de pista</label>
+                            <select id="reservar-tipo" class="input-field">
+                                <option value="">Todas</option>
+                                <option value="indoor">Indoor</option>
+                                <option value="outdoor">Outdoor</option>
+                            </select>
+                        </div>
+                        <div class="filtro-group">
+                            <label>Distancia máxima</label>
+                            <select id="reservar-distancia" class="input-field">
+                                <option value="5">5 km</option>
+                                <option value="10">10 km</option>
+                                <option value="20">20 km</option>
+                                <option value="50">50 km</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pistas-lista-completa" id="pistas-reservar"></div>
+            </div>
+        </main>
+
+        <!-- ===== VISTA: BUSCAR PARTIDOS ===== -->
+        <main class="main view-content hidden" id="view-buscar">
+            <div class="view-full">
+                <div class="view-header">
+                    <h1>Buscar Partidos</h1>
+                    <p>Encuentra partidos abiertos y únete a otros jugadores</p>
+                </div>
+
+                <div class="buscar-filtros card">
+                    <div class="filtros-row">
+                        <div class="filtro-group">
+                            <label>Fecha</label>
+                            <input type="date" id="buscar-fecha" class="input-field">
+                        </div>
+                        <div class="filtro-group">
+                            <label>Nivel mínimo</label>
+                            <select id="buscar-nivel-min" class="input-field">
+                                <option value="1">1.0</option>
+                                <option value="1.5">1.5</option>
+                                <option value="2" selected>2.0</option>
+                                <option value="2.5">2.5</option>
+                                <option value="3">3.0</option>
+                            </select>
+                        </div>
+                        <div class="filtro-group">
+                            <label>Nivel máximo</label>
+                            <select id="buscar-nivel-max" class="input-field">
+                                <option value="2.5">2.5</option>
+                                <option value="3">3.0</option>
+                                <option value="3.5" selected>3.5</option>
+                                <option value="4">4.0</option>
+                                <option value="5">5.0</option>
+                            </select>
+                        </div>
+                        <div class="filtro-group">
+                            <label>Tipo</label>
+                            <select id="buscar-categoria" class="input-field">
+                                <option value="todos">Todos</option>
+                                <option value="torneo">Torneo</option>
+                                <option value="mi-grupo">Mi Grupo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filtros-row">
+                        <label class="toggle">
+                            <input type="checkbox" id="buscar-disponibles" checked>
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Solo con huecos disponibles</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="partidos-lista-completa" id="partidos-buscar"></div>
+            </div>
+        </main>
+
+        <!-- ===== VISTA: CREAR PARTIDO ===== -->
+        <main class="main view-content hidden" id="view-crear">
+            <div class="view-full">
+                <div class="view-header">
+                    <h1>Crear Partido</h1>
+                    <p>Organiza un partido y encuentra jugadores</p>
+                </div>
+
+                <div class="crear-form card">
+                    <form id="form-crear-partido">
+                        <div class="form-section">
+                            <h3>Información del Partido</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Club / Pista</label>
+                                    <select id="crear-club" class="input-field" required>
+                                        <option value="">Selecciona un club</option>
+                                        <option value="1">Padel Center Jerez</option>
+                                        <option value="2">ePSYLON Arena Club</option>
+                                        <option value="3">Club Deportivo Granada</option>
+                                        <option value="4">Padel Indoor Norte</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Número de pista</label>
+                                    <select id="crear-pista" class="input-field" required>
+                                        <option value="">Selecciona pista</option>
+                                        <option value="1">Pista 1</option>
+                                        <option value="2">Pista 2</option>
+                                        <option value="3">Pista 3</option>
+                                        <option value="4">Pista 4</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Fecha</label>
+                                    <input type="date" id="crear-fecha" class="input-field" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Hora</label>
+                                    <select id="crear-hora" class="input-field" required>
+                                        <option value="">Selecciona hora</option>
+                                        <option value="08:00">08:00</option>
+                                        <option value="09:00">09:00</option>
+                                        <option value="10:00">10:00</option>
+                                        <option value="11:00">11:00</option>
+                                        <option value="16:00">16:00</option>
+                                        <option value="17:00">17:00</option>
+                                        <option value="18:00">18:00</option>
+                                        <option value="19:00">19:00</option>
+                                        <option value="20:00">20:00</option>
+                                        <option value="21:00">21:00</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Configuración del Partido</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nivel mínimo requerido</label>
+                                    <select id="crear-nivel-min" class="input-field" required>
+                                        <option value="1">1.0</option>
+                                        <option value="1.5">1.5</option>
+                                        <option value="2" selected>2.0</option>
+                                        <option value="2.5">2.5</option>
+                                        <option value="3">3.0</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Nivel máximo</label>
+                                    <select id="crear-nivel-max" class="input-field" required>
+                                        <option value="2.5">2.5</option>
+                                        <option value="3">3.0</option>
+                                        <option value="3.5" selected>3.5</option>
+                                        <option value="4">4.0</option>
+                                        <option value="5">5.0</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Huecos disponibles</label>
+                                    <select id="crear-huecos" class="input-field" required>
+                                        <option value="1">1 hueco</option>
+                                        <option value="2">2 huecos</option>
+                                        <option value="3" selected>3 huecos</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Categoría</label>
+                                    <select id="crear-categoria" class="input-field" required>
+                                        <option value="todos">Abierto a todos</option>
+                                        <option value="mi-grupo">Solo mi grupo</option>
+                                        <option value="torneo">Torneo</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Descripción (opcional)</label>
+                                <textarea id="crear-descripcion" class="input-field" rows="3" placeholder="Añade información adicional sobre el partido..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-orange btn-large">Crear Partido</button>
+                            <button type="button" class="btn btn-secondary btn-large" onclick="resetForm()">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <!-- ===== VISTA: RANKING ===== -->
+        <main class="main view-content hidden" id="view-ranking">
+            <div class="view-full">
+                <div class="view-header">
+                    <h1>Ranking Liga</h1>
+                    <p>Clasificación de jugadores por puntos ELO</p>
+                </div>
+
+                <div class="ranking-filtros card">
+                    <div class="filtros-row">
+                        <div class="filtro-group">
+                            <label>Liga</label>
+                            <select id="ranking-liga" class="input-field">
+                                <option value="general">General</option>
+                                <option value="granada">Liga Granada</option>
+                                <option value="sevilla">Liga Sevilla</option>
+                                <option value="malaga">Liga Málaga</option>
+                            </select>
+                        </div>
+                        <div class="filtro-group">
+                            <label>Categoría</label>
+                            <select id="ranking-categoria" class="input-field">
+                                <option value="todos">Todas</option>
+                                <option value="masculino">Masculino</option>
+                                <option value="femenino">Femenino</option>
+                                <option value="mixto">Mixto</option>
+                            </select>
+                        </div>
+                        <div class="filtro-group">
+                            <label>Nivel</label>
+                            <select id="ranking-nivel" class="input-field">
+                                <option value="todos">Todos</option>
+                                <option value="principiante">Principiante (1-2)</option>
+                                <option value="intermedio">Intermedio (2-3)</option>
+                                <option value="avanzado">Avanzado (3-4)</option>
+                                <option value="profesional">Profesional (4+)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ranking-tabla card" id="ranking-tabla"></div>
+            </div>
+        </main>
+
+        <!-- ===== VISTA: MI PERFIL ===== -->
+        <main class="main view-content hidden" id="view-perfil">
+            <div class="view-full">
+                <div class="perfil-header card">
+                    <div class="perfil-avatar-grande">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=carlos" alt="Mi avatar">
+                        <button class="btn-edit-avatar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="perfil-info-principal">
+                        <h1 id="perfil-nombre">Carlos García</h1>
+                        <p class="perfil-nivel">Nivel: Intermedio Alto (2.8)</p>
+                        <div class="perfil-stats">
+                            <div class="stat">
+                                <span class="stat-value" id="perfil-elo">1543</span>
+                                <span class="stat-label">Puntos ELO</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="perfil-partidos">47</span>
+                                <span class="stat-label">Partidos</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="perfil-victorias">32</span>
+                                <span class="stat-label">Victorias</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="perfil-ranking">#24</span>
+                                <span class="stat-label">Ranking</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="perfil-content">
+                    <div class="perfil-column">
+                        <div class="card">
+                            <h3>Información Personal</h3>
+                            <form id="form-perfil">
+                                <div class="form-group">
+                                    <label>Nombre completo</label>
+                                    <input type="text" class="input-field" value="Carlos García" id="input-nombre">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" class="input-field" value="carlos.garcia@email.com" id="input-email">
+                                </div>
+                                <div class="form-group">
+                                    <label>Teléfono</label>
+                                    <input type="tel" class="input-field" value="+34 612 345 678" id="input-telefono">
+                                </div>
+                                <div class="form-group">
+                                    <label>Ciudad</label>
+                                    <input type="text" class="input-field" value="Granada" id="input-ciudad">
+                                </div>
+                                <button type="submit" class="btn btn-orange">Guardar Cambios</button>
+                            </form>
+                        </div>
+
+                        <div class="card">
+                            <h3>Preferencias de Juego</h3>
+                            <div class="form-group">
+                                <label>Posición preferida</label>
+                                <select class="input-field" id="input-posicion">
+                                    <option value="derecha">Derecha</option>
+                                    <option value="reves" selected>Revés</option>
+                                    <option value="ambas">Ambas</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Horarios preferidos</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" checked> Mañanas (8-12h)
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox"> Mediodías (12-16h)
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" checked> Tardes (16-20h)
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" checked> Noches (20-23h)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="perfil-column">
+                        <div class="card">
+                            <h3>Historial de Partidos</h3>
+                            <div class="historial-lista" id="historial-partidos"></div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Evolución ELO</h3>
+                            <div class="elo-chart-grande" id="elo-chart-perfil"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
